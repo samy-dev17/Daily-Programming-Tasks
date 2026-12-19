@@ -1,0 +1,94 @@
+Question :
+The Historical Temperature Investigation
+
+Problem Statement
+
+Meteorologists Robert, Nandhini, and Stephen collect daily temperature readings from a remote research station.
+
+During their investigation, they decide to calculate how long each researcher must wait before experiencing a temperature strictly higher than the temperature recorded on a particular day.
+
+The waiting period is measured in days. If no warmer day occurs during the remaining observation period, the waiting period for that day must be recorded as zero.
+
+Given the temperature records in chronological order, generate the waiting period report for every recorded day.
+
+Input Format
+
+The first line contains an integer N representing the number of recorded days.
+
+The second line contains N temperature readings.
+
+Output Format
+
+Print N integers representing the waiting period for the next strictly warmer day.
+
+Sample Input 1:
+8
+73 74 75 71 69 72 76 73
+
+Sample Output 1:
+1 1 4 2 1 1 0 0
+
+Sample Input 2:
+4
+30 40 50 60
+
+Sample Output 2:
+1 1 1 0
+
+Sample Input 3:
+4
+60 50 40 30
+
+Sample Output 3:
+0 0 0 0
+
+Constraints
+
+1 ≤ N ≤ 10⁵
+
+−100 ≤ arr[i] ≤ 100
+
+Equal temperatures do not qualify as warmer days.
+
+Expected time complexity: O(N).
+
+
+Answer:
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int arr[] = new int[n];
+        int ans[] = new int[n];
+
+        Stack<Integer> st = new Stack<>();
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        for (int i = 0; i < n; i++) {
+
+            while (!st.isEmpty() && arr[i] > arr[st.peek()]) {
+                int index = st.pop();
+                ans[index] = i - index;
+            }
+
+            st.push(i);
+        }
+
+        for (int i = 0; i < n; i++) {
+            System.out.print(ans[i] + " ");
+        }
+    }
+}
+
+Outout
+4
+30 40 50 60
+1 1 1 0 
+ouExpected auxiliary space complexity: O(N

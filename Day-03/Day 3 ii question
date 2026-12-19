@@ -12,36 +12,25 @@ Given the heights of all available walls, determine the maximum cross-sectional 
 Maximum enclosed area: 49 square units
 
 Input Format
-
 The first line contains an integer N representing the number of walls.
-
 The second line contains N wall heights.
-
 Output Format
-
 Print the maximum enclosed area.
-
 Sample Input 1:
 9
 1 8 6 2 5 4 8 3 7
-
 Sample Output 1:
 49
-
 Sample Input 2:
 2
 1 1
-
 Sample Output 2:
 1
-
 Sample Input 3:
 5
 1 2 3 4 5
-
 Sample Output 3:
 6
-
 Constraints
 
 2 ≤ N ≤ 10⁵
@@ -56,16 +45,9 @@ Expected time complexity: O(N).
 
 Expected auxiliary space complexity: O(1).
 
-
-
-code
-o
-
-
-
+code:
   
 import java.util.*;
-
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -102,9 +84,7 @@ public class Main {
     }
 }
 
-
 output:
-
 5
   1 2 3 4 5
   6

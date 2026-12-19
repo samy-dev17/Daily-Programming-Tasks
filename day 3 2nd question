@@ -1,0 +1,113 @@
+The Emergency Water Storage Facility
+Problem Statement
+
+An environmental organization led by Sophia plans to establish a temporary water storage facility between two vertical supporting walls. Several possible walls are already constructed along a straight horizontal surface.
+
+Each wall has a recorded height, and the distance between two neighboring walls is exactly one metre. The organization must select exactly two walls to form the boundaries of the storage facility.
+
+The maximum water level is limited by the shorter selected wall, while the horizontal distance between the selected walls determines the width of the storage region. Intermediate walls are ignored when calculating the ideal storage capacity.
+
+Given the heights of all available walls, determine the maximum cross-sectional area that can be enclosed.
+
+Maximum enclosed area: 49 square units
+
+Input Format
+
+The first line contains an integer N representing the number of walls.
+
+The second line contains N wall heights.
+
+Output Format
+
+Print the maximum enclosed area.
+
+Sample Input 1:
+9
+1 8 6 2 5 4 8 3 7
+
+Sample Output 1:
+49
+
+Sample Input 2:
+2
+1 1
+
+Sample Output 2:
+1
+
+Sample Input 3:
+5
+1 2 3 4 5
+
+Sample Output 3:
+6
+
+Constraints
+
+2 ≤ N ≤ 10⁵
+
+0 ≤ arr[i] ≤ 10⁹
+
+Exactly two different walls must be selected.
+
+Use long for the area.
+
+Expected time complexity: O(N).
+
+Expected auxiliary space complexity: O(1).
+
+
+
+code
+o
+
+
+
+  
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int arr[] = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int left = 0;
+        int right = n - 1;
+
+        long maxArea = 0;
+
+        while (left < right) {
+
+            long height = Math.min(arr[left], arr[right]);
+            long width = right - left;
+
+            long area = height * width;
+
+            maxArea = Math.max(maxArea, area);
+
+            if (arr[left] < arr[right]) {
+                left++;
+            } else {
+                right--;
+            }
+        }
+
+        System.out.println(maxArea);
+    }
+}
+
+
+output:
+
+5
+  1 2 3 4 5
+  6
+
+
+  
